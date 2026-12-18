@@ -1,4 +1,4 @@
-# LexiTune - A student-developed project for the CS 302 (MCO Finals) requirement, created by Katina Lorraine Rosialda and Kevin Termo of BSCS 3C.
+# LexiTune
 
 **A Lexical Analyzer for Music/Audio Filenames**
 
