@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexiTune - Lexical Analyzer</title>
+  <!-- Connects the stylesheet (colors and layout) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- HEADER: app name shown at the top of the page -->
+  <header>
+    <h1>LexiTune</h1>
+    <p>A Lexical Analyzer for Music/Audio Filenames</p>
+  </header>
+
+  <main>
+    <!-- UPLOAD: where files are added -->
+    <section class="panel full-width">
+      <h2>Add Audio</h2>
+
+      <!-- DROP AREA: drag a music file or folder here -->
+      <div id="drop-zone">
+        <p>Drop a music file or a folder here</p>
+
+        <div class="button-row">
+          <label class="button">
+            Choose Files
+            <!-- Opens the file picker (many files allowed) -->
+            <input type="file" id="file-input" class="hidden-input" multiple>
+          </label>
+
+          <label class="button">
+            Choose Folder
+            <!-- Opens the folder picker -->
+            <input type="file" id="folder-input" class="hidden-input" webkitdirectory>
+          </label>
+
+          <!-- Runs the accepted and rejected test cases -->
+          <button type="button" id="test-button" class="button">Run Test Cases</button>
+        </div>
+      </div>
+
+      <p class="note">Only filenames are checked, not the audio content. Files stay on your device.</p>
+    </section>
+
+    <!-- FILE LIST: every added file and its status -->
+    <section class="panel">
+      <h2>Files</h2>
+      <p id="summary" class="note">No files added yet.</p>
+      <!-- main.js adds one VALID or INVALID item here for each file -->
+      <ul id="file-list"></ul>
+    </section>
+
+    <!-- LEXICAL ANALYSIS: how the selected filename was broken down -->
+    <section class="panel">
+      <h2>Lexical Analysis</h2>
+      <p id="analysis-filename" class="note">Select a file to see its analysis.</p>
+
+      <h3>Lexemes (scanning)</h3>
+      <!-- Raw pieces found by the scanner -->
+      <div id="lexeme-list" class="token-list"></div>
+
+      <h3>Tokens (classification)</h3>
+      <!-- Classified tokens such as TITLE and ARTIST -->
+      <div id="token-list" class="token-list"></div>
+
+      <!-- Final verdict and the reason for it -->
+      <p id="result" class="pending">Pending</p>
+      <p id="reason"></p>
+    </section>
+
+    <!-- TEST RESULTS: hidden until Run Test Cases is clicked -->
+    <section class="panel full-width" id="test-section" hidden>
+      <h2>Test Results</h2>
+      <p id="test-summary" class="note"></p>
+      <ul id="test-list"></ul>
+    </section>
+
+    <!-- MUSIC PLAYER: only plays files that passed validation -->
+    <section class="panel full-width">
+      <h2>Music Player</h2>
+      <p id="song-title">No song selected</p>
+
+      <!-- Hidden audio element that plays the sound -->
+      <audio id="audio"></audio>
+
+      <!-- Play button, current time, progress bar and duration -->
+      <div class="player-row">
+        <button type="button" id="play-button" class="button" disabled>Play</button>
+        <span id="current-time">0:00</span>
+        <input type="range" id="progress-bar" min="0" max="100" value="0" aria-label="Song progress" disabled>
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="player-row">
+        <label for="volume-bar">Volume</label>
+        <input type="range" id="volume-bar" min="0" max="1" step="0.05" value="1">
+      </div>
+
+      <!-- Shows an error if the audio cannot be played -->
+      <p id="player-message" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- Order matters: main.js uses functions from the two files before it -->
+  <script src="js/analyzer.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
