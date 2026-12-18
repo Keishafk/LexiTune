@@ -1,0 +1,228 @@
+/* THEME: colors are stored once here and reused with var() */
+:root {
+  --background: #121212;
+  --panel: #1b1b1b;
+  --text: #e8e8e8;
+  --muted: #9a9a9a;
+  --olive: #808c3c;
+  --valid: #5ccb6b;
+  --invalid: #ef5b5b;
+}
+
+/* Padding and borders are counted inside an element width */
+* {
+  box-sizing: border-box;
+}
+
+/* Dark background and font of the whole page */
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Keeps the content centered and not too wide */
+header,
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Olive line under the header */
+header {
+  border-bottom: 2px solid var(--olive);
+  margin-bottom: 16px;
+}
+
+header h1,
+header p {
+  margin: 0 0 8px;
+}
+
+/* Two columns on wide screens */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* The bordered boxes that hold each section */
+.panel {
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--panel);
+  border: 1px solid var(--olive);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+h3 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Upload area */
+/* Dashed box for drag and drop */
+#drop-zone {
+  padding: 24px 12px;
+  border: 2px dashed var(--olive);
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* main.js adds this class while something is dragged over the area */
+#drop-zone.dragging {
+  border-style: solid;
+  background-color: #23261a;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Look of all buttons */
+.button {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus-within {
+  background-color: #2b2f1c;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Hides the default file input but keeps it usable with the keyboard */
+.hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* File list and test list */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#file-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+#file-list li,
+#test-list li {
+  padding: 8px;
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+#file-list li {
+  cursor: pointer;
+}
+
+#file-list li.selected {
+  background-color: #2b2f1c;
+}
+
+/* Status colors: green = valid, red = invalid, gray = pending */
+.valid {
+  color: var(--valid);
+}
+
+.invalid {
+  color: var(--invalid);
+}
+
+.pending {
+  color: var(--muted);
+}
+
+#result {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+/* Token boxes */
+.token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Small boxes that show each token */
+.token {
+  padding: 4px 8px;
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+/* Red border for rejected tokens */
+.token.invalid {
+  border-color: var(--invalid);
+}
+
+/* Player */
+/* Lines up the player controls in one row */
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+input[type="range"] {
+  accent-color: var(--olive);
+}
+
+#progress-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+#player-message {
+  color: var(--invalid);
+}
+
+/* MOBILE: one column on small screens */
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
